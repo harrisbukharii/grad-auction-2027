@@ -14,9 +14,12 @@ window.AUCTION_CONFIG = {
     biddingClosesText: "8:00 pm",
     winnersText: "Winners are announced at 8:00 pm in the PAC Lobby.",
 
-    // Drives the countdown and the "auction closed" banner.
     // Calgary time: use -07:00 in winter (MST), -06:00 in summer (MDT).
-    biddingClosesAt: "2026-12-09T20:00:00-07:00"
+    // The countdown runs to biddingOpensAt. Between open and close the
+    // hero says bidding is open; after biddingClosesAt the closed banner shows.
+    biddingOpensAt: "2026-12-09T18:30:00-07:00",
+    biddingClosesAt: "2026-12-09T20:00:00-07:00",
+    openNowText: "Bidding is open now until 8:00 pm in the PAC"
   },
 
   paymentText: "Payment details will be shared before the event.",

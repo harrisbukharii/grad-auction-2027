@@ -203,19 +203,33 @@
 
   /* ---------- Countdown ---------- */
   function startCountdown() {
+    const opens = Date.parse(get(CONFIG, "event.biddingOpensAt") || "");
     const closes = Date.parse(get(CONFIG, "event.biddingClosesAt") || "");
     const units = $("[data-countdown]");
     const tba = $(".countdown-tba");
     const label = $(".countdown-label");
 
-    if (!Number.isFinite(closes)) {
-      units.hidden = true; label.hidden = true; tba.hidden = false;
+    const showMessage = text => {
+      units.hidden = true; label.hidden = true;
+      tba.textContent = text; tba.hidden = false;
+    };
+
+    if (!Number.isFinite(opens)) {
+      if (Number.isFinite(closes) && Date.now() >= closes) setClosed();
+      else showMessage("Date to be announced");
       return;
     }
     const pad = n => String(n).padStart(2, "0");
     const tick = () => {
-      const ms = closes - Date.now();
-      if (ms <= 0) { setClosed(); return false; }
+      const now = Date.now();
+      if (Number.isFinite(closes) && now >= closes) { setClosed(); return false; }
+      const ms = opens - now;
+      if (ms <= 0) {
+        showMessage(get(CONFIG, "event.openNowText") || "Bidding is open now");
+        // keep ticking so the closed banner appears on time
+        return Number.isFinite(closes);
+      }
+      units.hidden = false; label.hidden = false; tba.hidden = true;
       const s = Math.floor(ms / 1000);
       $('[data-cd="d"]').textContent = Math.floor(s / 86400);
       $('[data-cd="h"]').textContent = pad(Math.floor(s / 3600) % 24);
