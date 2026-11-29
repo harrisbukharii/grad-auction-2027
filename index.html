@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Webber Academy Class of 2027 Graduation Silent Auction</title>
+  <meta name="description" content="Browse every item in the Webber Academy Class of 2027 Graduation Silent Auction, then bid on the paper sheets at the event.">
+  <meta name="theme-color" content="#0B2A40">
+  <meta property="og:title" content="Webber Academy Class of 2027 Graduation Silent Auction">
+  <meta property="og:description" content="Browse every auction item before the night.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to the catalog</a>
+
+  <div class="closed-banner" role="status" hidden>
+    <p data-config="closedMessage"></p>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="confetti" aria-hidden="true"></div>
+
+    <nav class="topbar" aria-label="Main">
+      <a class="wordmark" href="#top" data-config="schoolName">Webber Academy</a>
+      <ul class="topnav">
+        <li><a href="#details">Details</a></li>
+        <li><a href="#how">How to bid</a></li>
+        <li><a href="#catalog">Catalog</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-inner">
+      <h1 class="hero-heading">
+        <span class="hero-class">Class of</span>
+        <span class="hero-year" data-config="classYear">2027</span>
+        <span class="hero-title" data-config="eventTitle">Graduation Silent Auction</span>
+      </h1>
+
+      <p class="hero-lede">Preview every item here before the night. On the evening itself, place your bids on the paper sheet beside each item.</p>
+
+      <div class="countdown" aria-live="off">
+        <p class="countdown-label">Bidding closes in</p>
+        <div class="countdown-units" data-countdown>
+          <div class="cd-unit"><span class="cd-num" data-cd="d">--</span><span class="cd-name">days</span></div>
+          <div class="cd-unit"><span class="cd-num" data-cd="h">--</span><span class="cd-name">hours</span></div>
+          <div class="cd-unit"><span class="cd-num" data-cd="m">--</span><span class="cd-name">minutes</span></div>
+          <div class="cd-unit"><span class="cd-num" data-cd="s">--</span><span class="cd-name">seconds</span></div>
+        </div>
+        <p class="countdown-tba" hidden>Date to be announced</p>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog">Browse the catalog</a>
+        <a class="btn btn-ghost" href="#how">How bidding works</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="info" aria-label="Event information">
+      <div class="info-grid">
+        <div class="info-block" id="details">
+          <h2>The evening</h2>
+          <dl class="facts">
+            <div><dt>Date</dt><dd data-config="event.dateText"></dd></div>
+            <div><dt>Time</dt><dd data-config="event.timeText"></dd></div>
+            <div><dt>Location</dt><dd data-config="event.location"></dd></div>
+            <div><dt>Bidding closes</dt><dd data-config="event.biddingClosesText"></dd></div>
+            <div><dt>Winners</dt><dd>Announced in the PAC Lobby</dd></div>
+          </dl>
+        </div>
+
+        <div class="info-block" id="how">
+          <h2>How bidding works</h2>
+          <ol class="steps">
+            <li>
+              <h3>Browse and save</h3>
+              <p>Look through the catalog below and tap the heart on anything you like. Your saved items stay on this device.</p>
+            </li>
+            <li>
+              <h3>Find the bid sheet</h3>
+              <p>At the event, every item has its own paper bid sheet placed beside it.</p>
+            </li>
+            <li>
+              <h3>Write your bid</h3>
+              <p>Add your name and an amount higher than the last bid on the sheet. The first bid starts at the starting bid.</p>
+            </li>
+            <li>
+              <h3>Highest bid wins</h3>
+              <p>When bidding closes, the highest bid on each sheet wins the item. <span data-config="event.winnersText"></span></p>
+            </li>
+          </ol>
+          <div class="logistics">
+            <p><strong>Payment.</strong> <span data-config="paymentText"></span></p>
+            <p><strong>Pickup.</strong> <span data-config="pickupText"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog" aria-labelledby="catalog-heading" tabindex="-1">
+      <div class="catalog-head">
+        <h2 id="catalog-heading">The catalog</h2>
+        <p>Tap any item for photos and full details.</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <div class="toolbar-row">
+          <label class="search">
+            <span class="visually-hidden">Search items</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input type="search" id="search" placeholder="Search items…" autocomplete="off">
+          </label>
+
+          <label class="sort">
+            <span class="visually-hidden">Sort items</span>
+            <select id="sort">
+              <option value="number">By number</option>
+              <option value="bid-asc">Bid: low to high</option>
+              <option value="bid-desc">Bid: high to low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+
+          <button class="saved-toggle" id="saved-toggle" type="button" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+            <span class="saved-label">Saved</span> <span class="saved-count" id="saved-count">0</span>
+          </button>
+
+          <div class="view-toggle" role="group" aria-label="Layout">
+            <button type="button" data-view="grid" aria-pressed="true" title="Grid view">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+              <span class="visually-hidden">Grid view</span>
+            </button>
+            <button type="button" data-view="list" aria-pressed="false" title="List view">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="5" cy="6.5" r="1"/><circle cx="5" cy="12" r="1"/><circle cx="5" cy="17.5" r="1"/></svg>
+              <span class="visually-hidden">List view</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="catalog" id="items"></div>
+      <div class="empty" id="empty" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-mark"><span data-config="schoolName">Webber Academy</span> Class of <span data-config="classYear">2027</span></p>
+    <p data-config="contactText"></p>
+    <p class="footer-small">Thank you to all of our generous donors.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
