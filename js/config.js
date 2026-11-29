@@ -9,17 +9,17 @@ window.AUCTION_CONFIG = {
 
   event: {
     dateText: "Wednesday, December 9, 2026",
-    timeText: "6:30 pm to 8:00 pm",
+    timeText: "6:30 pm to 8:45 pm",
     location: "Webber Academy PAC",
-    biddingClosesText: "8:00 pm",
-    winnersText: "Winners are announced at 8:00 pm in the PAC Lobby.",
+    biddingClosesText: "8:45 pm",
+    winnersText: "Winners are announced at 8:45 pm in the PAC Lobby.",
 
     // Calgary time: use -07:00 in winter (MST), -06:00 in summer (MDT).
     // The countdown runs to biddingOpensAt. Between open and close the
     // hero says bidding is open; after biddingClosesAt the closed banner shows.
     biddingOpensAt: "2026-12-09T18:30:00-07:00",
-    biddingClosesAt: "2026-12-09T20:00:00-07:00",
-    openNowText: "Bidding is open now until 8:00 pm in the PAC"
+    biddingClosesAt: "2026-12-09T20:45:00-07:00",
+    openNowText: "Bidding is open now until 8:45 pm in the PAC"
   },
 
   paymentText: "Payment details will be shared before the event.",
