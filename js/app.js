@@ -16,7 +16,7 @@
 
   // Core columns, with alternate spellings volunteers might type.
   const CORE = {
-    number: ["item_number", "item_#", "item_no", "number", "lot", "lot_number", "#"],
+    number: ["item_web_id", "web_id", "item_id", "item_number", "item_#", "item_no", "number", "lot", "lot_number", "#"],
     title: ["title", "item_name", "name", "item", "item_description"],
     category: ["category", "categories", "type"],
     donor: ["donor", "donated_by", "donor_name", "sponsor"],
