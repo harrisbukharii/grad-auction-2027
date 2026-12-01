@@ -298,6 +298,10 @@
           `<button type="button" class="thumb" data-photo="${esc(p)}" aria-label="Photo ${i + 1} of ${item.photos.length}" aria-current="${i === 0}"><img src="${esc(p)}" alt="" loading="lazy"></button>`
         ).join("")}</div>`
       : "";
+    const more = item.photos.length - 1;
+    const moreBadge = more > 0
+      ? `<span class="photo-more" aria-label="${more} more photo${more > 1 ? "s" : ""}">+${more}</span>`
+      : "";
     const facts = item.extras.length
       ? `<dl class="item-facts">${item.extras.map(e => `<div><dt>${esc(e.label)}</dt><dd>${esc(e.value)}</dd></div>`).join("")}</dl>`
       : "";
@@ -305,7 +309,7 @@
     return `
       <article class="item${open ? " is-open" : ""}" id="${esc(item.id)}" data-id="${esc(item.id)}">
         <div class="item-media">
-          <div class="gallery-main">${main}</div>
+          <div class="gallery-main">${main}${moreBadge}</div>
           ${thumbs}
         </div>
         <button type="button" class="fav" data-fav aria-pressed="${saved}" aria-label="${saved ? "Remove from saved" : "Save"}: ${esc(item.title)}">${ICON_HEART}</button>
@@ -441,7 +445,9 @@
       const thumb = e.target.closest(".thumb");
       if (thumb) {
         const main = card.querySelector(".gallery-main");
+        const badge = main.querySelector(".photo-more");
         main.innerHTML = `<img src="${esc(thumb.dataset.photo)}" alt="${esc(card.querySelector(".item-toggle").textContent)}">`;
+        if (badge) main.append(badge);
         $$(".thumb", card).forEach(t => t.setAttribute("aria-current", t === thumb));
         return;
       }
